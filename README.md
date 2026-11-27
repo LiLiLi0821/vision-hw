@@ -20,7 +20,7 @@ cmake -B build -A x64
 cmake --build build --config Release
 ```
 
-程序以工程根目录为工作目录运行，结果图输出在根目录：
+图片与结果图的路径都基于**源码根目录**（编译时通过宏 `PROJECT_SOURCE_DIR` 写入程序），所以无论从 Visual Studio 还是命令行启动，都能正确读写，不受工作目录影响。
 
 ```bash
 vision_hw            # 两个任务都跑

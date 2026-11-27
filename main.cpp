@@ -204,6 +204,20 @@ void runTask2(const std::string& src, const std::string& dst, bool show)
 
 }  // namespace
 
+// 图片路径统一基于"源码根目录"，由 CMakeLists.txt 通过编译宏传进来。
+// 这样无论从 VS（工作目录是 out/build/x64-Debug）还是命令行运行，都能找到图。
+#ifndef PROJECT_SOURCE_DIR
+#define PROJECT_SOURCE_DIR "."
+#endif
+
+static std::string pathOf(const std::string& relative)
+{
+    std::string dir = PROJECT_SOURCE_DIR;
+    while (!dir.empty() && (dir.back() == '/' || dir.back() == '\\'))
+        dir.pop_back();
+    return dir + "/" + relative;
+}
+
 int main(int argc, char** argv)
 {
     std::string which = (argc > 1) ? argv[1] : "all";
@@ -211,12 +225,13 @@ int main(int argc, char** argv)
     for (int i = 1; i < argc; ++i)
         if (std::string(argv[i]) == "show") show = true;
 
-    // 工作目录为工程根目录，图片放在 images/ 下
+    std::printf("source dir = %s\n", PROJECT_SOURCE_DIR);
+
     if (which == "all" || which == "1")
-        runTask1("images/task1.png.jpg", "result_task1.png", show);
+        runTask1(pathOf("images/task1.png.jpg"), pathOf("result_task1.png"), show);
 
     if (which == "all" || which == "2")
-        runTask2("images/task2_armor.jpg", "result_task2.png", show);
+        runTask2(pathOf("images/task2_armor.jpg"), pathOf("result_task2.png"), show);
 
     return 0;
 }

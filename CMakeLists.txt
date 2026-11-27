@@ -25,8 +25,12 @@ add_executable(vision_hw main.cpp)
 target_include_directories(vision_hw PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(vision_hw PRIVATE ${OpenCV_LIBS})
 
-# 关键：让程序以“源码根目录”为工作目录运行。
+# 把源码根目录编译进程序，图片路径以它为基准。
 # 否则 VS 的 CMake 工程会在 out/build/x64-Debug/ 下执行，
 # 代码里的相对路径 images/xxx.jpg 就会找不到文件。
+target_compile_definitions(vision_hw PRIVATE
+    PROJECT_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+
+# 顺带把调试工作目录也设成源码根目录（部分 VS 版本会忽略，所以上面那行才是关键）
 set_target_properties(vision_hw PROPERTIES
     VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
